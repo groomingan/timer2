@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <title>Register</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/css/bootstrap.min.css" />
+  <style>
+    body { display: flex; align-items: center; padding-top: 40px; padding-bottom: 40px; min-height: 100vh; }
+    .form-auth { max-width: 560px; padding: 1.5rem; margin: auto; }
+    .brand { font-size: 3rem; text-align: center; margin-bottom: 1rem; }
+  </style>
+</head>
+<body class="bg-body-tertiary">
+  <main class="form-auth">
+    <div class="text-center mb-2">
+      <span class="brand badge rounded-pill text-bg-primary px-3 py-2">B</span>
+    </div>
+    <h1 class="h3 mb-3 fw-normal text-center">Create account</h1>
+
+    <form id="registerForm" novalidate>
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="form-floating mb-2">
+            <input id="reg_username" type="text" class="form-control" placeholder="username" required />
+            <label for="reg_username">Username</label>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-floating mb-2">
+            <input id="reg_email" type="email" class="form-control" placeholder="email@example.com" required />
+            <label for="reg_email">Email</label>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="form-floating mb-2">
+            <input id="reg_first_name" type="text" class="form-control" placeholder="Имя" required />
+            <label for="reg_first_name">Имя (first_name)</label>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-floating mb-2">
+            <input id="reg_last_name" type="text" class="form-control" placeholder="Фамилия" />
+            <label for="reg_last_name">Фамилия (last_name)</label>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="form-floating mb-2">
+            <select id="reg_sex" class="form-select" required>
+              <option value="" selected disabled>Выберите...</option>
+              <option value="male">Мужской</option>
+              <option value="female">Женский</option>
+              <option value="other">Другое</option>
+            </select>
+            <label for="reg_sex">Пол (sex)</label>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="form-floating mb-2">
+            <input id="reg_birthday" type="date" class="form-control" required />
+            <label for="reg_birthday">Дата рождения (birthday)</label>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="form-floating mb-2">
+            <input id="reg_age" type="number" min="1" class="form-control" placeholder="Возраст" required />
+            <label for="reg_age">Возраст (age)</label>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="form-floating mb-2">
+            <input id="reg_password" type="password" class="form-control" placeholder="Пароль" required />
+            <label for="reg_password">Пароль</label>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="form-floating mb-2">
+            <input id="reg_password2" type="password" class="form-control" placeholder="Повтор пароля" required />
+            <label for="reg_password2">Повтор пароля</label>
+          </div>
+        </div>
+
+        <input type="hidden" id="reg_role" value="user" />
+        <input type="hidden" id="reg_is_active" value="true" />
+      </div>
+
+      <button class="w-100 btn btn-lg btn-primary mt-2" type="submit">Register</button>
+      <div class="text-danger small mt-2 d-none" id="registerError"></div>
+      <div class="text-success small mt-2 d-none" id="registerOk">Регистрация успешна, выполняем вход...</div>
+
+      <p class="mt-3 text-center">
+        Уже есть аккаунт? <a href="/login">Войти</a>
+      </p>
+    </form>
+  </main>
+
+  <script src="/static/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/js/auth.js"></script>
+</body>
+</html>

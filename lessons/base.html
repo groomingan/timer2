@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Пример шапки сайта</title>
+  <link rel="stylesheet" href="/bootstrap.min.css" />
+  <style>
+    .session-dial {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: conic-gradient(#0d6efd 0% 0%, #e9ecef 0% 100%);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      margin-bottom: 1rem;
+    }
+    .session-time {
+      font-size: 4.1rem;
+      font-weight: bold;
+      color: #222;
+    }
+    .session-label {
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+    }
+    /* История */
+    .table-session-history th,
+    .table-session-history td {
+      vertical-align: middle;
+      text-align: center;
+    }
+    .history-title {
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Шапка сайта -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <span class="bg-light text-dark rounded px-2 me-2" style="font-weight: bold; font-size: 1.5em;" id="headUsername">Username</span>
+          <span id="headActivity">Activity</span>
+        </a>
+        <ul class="nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active btn btn-primary text-white px-4" aria-current="page" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">My activity</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Infographics</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Instruments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Your suggestions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">About</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container my-5">
+    <div class="row align-items-start">
+      <!-- Левая колонка: ActivityName и циферблат Session -->
+      <div class="col-md-4 col-lg-5 d-flex flex-column align-items-start">
+        <h2 id="activityName" class="display-5 fw-bold mb-4">ActivityName</h2>
+        <div id="sessionDial" class="session-dial mb-3">
+          <div id="sessionTime" class="session-time">00:00</div>
+          <div class="session-label text-secondary mt-2">Session</div>
+        </div>
+        <div class="w-50">
+          <div class="d-flex justify-content-center gap-2">
+            <button id="startBtn" class="btn btn-success btn-lg">Start</button>
+            <button id="stopBtn" class="btn btn-warning btn-lg">Stop</button>
+          </div>
+        </div>
+      </div>
+      <!-- Правая колонка: кнопки управления -->
+      <div class="col-md-8 col-lg-7 d-flex flex-column align-items-end pt-2">
+        <div class="d-flex gap-3 mb-4">
+          <button id="sessionBtn" class="btn btn-success btn-lg" data-bs-toggle="modal" data-bs-target="#setSessionModal">Set session</button>
+          <button id="changeGoalsBtn" class="btn btn-outline-primary btn-lg">ChangeGoals</button>
+        </div>
+        <!-- История сессий -->
+        <div class="w-100">
+          <div class="history-title">История сессий</div>
+          <table class="table table-striped table-session-history table-borderless">
+            <thead class="table-light">
+              <tr>
+                <th>Дата</th>
+                <th>Кол-во сессий</th>
+                <th>Суммарное время</th>
+                <th>Оставшееся время</th>
+                <th>Δ с предыдущим днем</th>
+              </tr>
+            </thead>
+            <tbody id="sessionHistory">
+              <!-- Пример заполнения, замените на динамику через JS -->
+              <tr>
+                <td>Вчера</td>
+                <td>4</td>
+                <td>2:00</td>
+                <td>1:00</td>
+                <td>+1:00</td>
+              </tr>
+              <tr>
+                <td>Позавчера</td>
+                <td>3</td>
+                <td>1:30</td>
+                <td>1:30</td>
+                <td>-1:00</td>
+              </tr>
+              <tr>
+                <td>2025-08-14</td>
+                <td>2</td>
+                <td>1:00</td>
+                <td>2:00</td>
+                <td>-2:00</td>
+              </tr>
+              <tr>
+                <td>2025-08-14</td>
+                <td>2</td>
+                <td>1:00</td>
+                <td>2:00</td>
+                <td>+1:00</td>
+              </tr>
+              <tr>
+                <td>2025-08-14</td>
+                <td>2</td>
+                <td>1:00</td>
+                <td>2:00</td>
+                <td>+1:00</td>
+              </tr>
+              <tr>
+                <td>2025-08-14</td>
+                <td>2</td>
+                <td>1:00</td>
+                <td>2:00</td>
+                <td>+1:00</td>
+              </tr>
+              <tr>
+                <td>2025-08-14</td>
+                <td>2</td>
+                <td>1:00</td>
+                <td>2:00</td>
+                <td>+1:00</td>
+              </tr>
+              <tr>
+                <td>2025-08-14</td>
+                <td>2</td>
+                <td>1:00</td>
+                <td>2:00</td>
+                <td>+1:00</td>
+              </tr>
+              <!-- ... -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Модальное окно Set session -->
+  <div class="modal fade" id="setSessionModal" tabindex="-1" aria-labelledby="setSessionModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content" id="setSessionForm">
+        <div class="modal-header">
+          <h5 class="modal-title" id="setSessionModalLabel">Установить параметры сессий</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="sessionCount" class="form-label">Количество сессий</label>
+            <input type="number" min="1" class="form-control" id="sessionCount" name="sessionCount" required>
+          </div>
+          <div class="mb-3">
+            <label for="sessionDuration" class="form-label">Длительность одной сессии (минут)</label>
+            <input type="number" min="1" class="form-control" id="sessionDuration" name="sessionDuration" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+          <button type="submit" class="btn btn-success">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- Bootstrap JS (для модалок) -->
+  <script src="/bootstrap.bundle.min.js"></script>
+  <!-- Пример обработки формы -->
+  <script>
+    document.getElementById('setSessionForm').onsubmit = function(e) {
+      e.preventDefault();
+      // Здесь можно получить значения и сохранить их или обработать
+      const count = document.getElementById('sessionCount').value;
+      const duration = document.getElementById('sessionDuration').value;
+      // Например, показать алерт:
+      alert('Сессий: ' + count + ', длительность: ' + duration + ' минут');
+      // Закрыть модалку
+      const modal = bootstrap.Modal.getInstance(document.getElementById('setSessionModal'));
+      modal.hide();
+      // Здесь обновите данные JS, localStorage и т.д. (или добавьте сессию в историю)
+    };
+  </script>
+  <script src="/test.js"></script>
+</body>
+</html>

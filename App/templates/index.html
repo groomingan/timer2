@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Timer App</title>
+  <!-- Bootstrap 5 -->
+  <link href="/static/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Твои стили -->
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <!-- Навбар фиксированный сверху -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">AppName</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" href="#">Главная</a></li>
+        </ul>
+
+        <!-- Блоки правой части навбара зависят от авторизации -->
+        <div id="authButtons" class="d-flex gap-2">
+          <button class="btn btn-outline-light" data-bs-toggle="collapse" data-bs-target="#loginPanel">Вход</button>
+          <button class="btn btn-warning" data-bs-toggle="collapse" data-bs-target="#registerPanel">Регистрация</button>
+        </div>
+        <div id="userInfo" class="d-none align-items-center gap-2">
+          <span class="text-light" id="helloUser"></span>
+          <button id="logoutBtn" class="btn btn-outline-light btn-sm">Выход</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container mt-4">
+    <h1 class="mb-3">Добро пожаловать!</h1>
+    <p class="text-muted">Демо фронтенда: вход, регистрация и пример защищённого запроса к API.</p>
+
+    <!-- ВХОД -->
+    <div class="collapse" id="loginPanel">
+      <div class="card card-body mb-4">
+        <h5 class="mb-3">Вход</h5>
+        <form id="loginForm" class="row g-3">
+          <div class="col-md-4">
+            <label for="loginUsername" class="form-label">Логин (username)</label>
+            <input type="text" class="form-control" id="loginUsername" required />
+          </div>
+          <div class="col-md-4">
+            <label for="loginPassword" class="form-label">Пароль</label>
+            <input type="password" class="form-control" id="loginPassword" required />
+          </div>
+          <div class="col-12">
+            <button class="btn btn-primary" type="submit">Войти</button>
+          </div>
+        </form>
+        <div id="loginMsg" class="form-text text-danger mt-2"></div>
+      </div>
+    </div>
+
+    <!-- РЕГИСТРАЦИЯ -->
+    <div class="collapse" id="registerPanel">
+      <div class="card card-body mb-4">
+        <h5 class="mb-3">Регистрация</h5>
+        <form id="registerForm" class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label" for="regUsername">Username</label>
+            <input id="regUsername" class="form-control" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="regEmail">Email</label>
+            <input id="regEmail" type="email" class="form-control" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="regPassword">Пароль</label>
+            <input id="regPassword" type="password" class="form-control" required />
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label" for="regFirstName">Имя</label>
+            <input id="regFirstName" class="form-control" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="regLastName">Фамилия (опционально)</label>
+            <input id="regLastName" class="form-control" />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label" for="regAge">Возраст</label>
+            <input id="regAge" type="number" min="1" class="form-control" required />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label" for="regSex">Пол</label>
+            <select id="regSex" class="form-select" required>
+              <option value="" selected disabled>Выбрать…</option>
+              <option value="male">Мужской</option>
+              <option value="female">Женский</option>
+              <option value="other">Другое</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label" for="regBirthday">Дата рождения</label>
+            <input id="regBirthday" type="date" class="form-control" required />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="regRole">Роль</label>
+            <select id="regRole" class="form-select" required>
+              <option value="user" selected>user</option>
+              <option value="admin">admin</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <button class="btn btn-success" type="submit">Зарегистрироваться</button>
+          </div>
+        </form>
+        <div id="registerMsg" class="form-text mt-2"></div>
+      </div>
+    </div>
+
+    <!-- ПРИМЕР ЗАЩИЩЁННОГО ЗАПРОСА -->
+    <section class="card card-body">
+      <h5 class="mb-3">Создать Activity (нужен токен)</h5>
+      <form id="createActivityForm" class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label" for="activityName">Название активности</label>
+          <input id="activityName" class="form-control" placeholder="Напр., coding" required />
+        </div>
+        <div class="col-12">
+          <button class="btn btn-primary" type="submit">Создать</button>
+        </div>
+      </form>
+      <div id="activityMsg" class="form-text mt-2"></div>
+    </section>
+  </main>
+
+  <!-- Bootstrap bundle -->
+  <script src="/static/js/bootstrap.bundle.min.js"></script>
+  <!-- Твой JS -->
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

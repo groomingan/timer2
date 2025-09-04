@@ -1,0 +1,22 @@
+body {
+  background-color: #f6f7fb;
+}
+
+.card {
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+
+.timer-panel {
+  text-align: center;
+}
+
+.timer-display {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 0.5rem 1rem;
+  background: #111;
+  color: #0f0;
+  border-radius: 8px;
+  display: inline-block;
+}

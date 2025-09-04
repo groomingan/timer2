@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+  <link rel="stylesheet" href="/App/static/css/bootstrap.min.css" />
+  <style>
+    .session-dial {
+      width: 300px; height: 300px; border-radius: 50%;
+      background: conic-gradient(#0d6efd 0% 0%, #e9ecef 0% 100%);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      position: relative; display: flex; align-items: center; justify-content: center; flex-direction: column;
+      margin-bottom: 1rem;
+    }
+    .session-time { font-size: 4.1rem; font-weight: bold; color: #222; }
+    .session-label { font-size: 1.5rem; letter-spacing: 0.08em; }
+    .table-session-history th, .table-session-history td { vertical-align: middle; text-align: center; }
+    .history-title { font-size: 1.35rem; font-weight: 500; margin-top: 2rem; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+    <!-- timer.html -->
+<div id="sessionDial" class="session-dial mb-3">
+  <div id="sessionTime" class="session-time">00:00</div>
+  <div class="session-label text-secondary mt-2">Session</div>
+</div>
+<div class="d-flex justify-content-center gap-2">
+  <button id="startBtn" class="btn btn-success btn-lg">Start</button>
+  <button id="stopBtn" class="btn btn-warning btn-lg" >Stop</button>
+</div>
+  <script src="/App/static/js/bootstrap.bundle.min.js"></script>
+  <script src="/timer_playground.js"></script>
+</body>
+</html>
